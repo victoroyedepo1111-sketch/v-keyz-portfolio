@@ -1,0 +1,1098 @@
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victor Oyedepo — Frontend Web Developer</title>
+<meta name="description" content="Victor Oyedepo is a frontend web developer based in Lagos, Nigeria, building fast, accessible interfaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213F;
+    --ink-2:#1D2C52;
+    --ink-soft:#2A3B68;
+    --ivory:#FBF3E4;
+    --ivory-2:#F3E6CC;
+    --card:#FFFCF6;
+    --gold:#E8A33D;
+    --gold-dark:#C97F1E;
+    --palm:#3F6B4F;
+    --palm-dark:#2E5039;
+    --ember:#C1440E;
+    --text:#1A1D29;
+    --text-soft:#5B5A52;
+    --text-on-ink:#F3E9D6;
+    --text-on-ink-soft:#B9C0DB;
+    --max:1180px;
+    --radius:18px;
+    --dot-gold: radial-gradient(circle at 1px 1px, rgba(232,163,61,.55) 1.4px, transparent 1.6px);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Bricolage Grotesque', sans-serif;
+    margin:0;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'Space Mono', monospace;
+  }
+
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  ul{margin:0; padding:0; list-style:none;}
+  button{font-family:inherit;}
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--gold-dark);
+    display:inline-block;
+  }
+  section.on-ink .eyebrow{color:var(--gold);}
+  section.on-ink .eyebrow::before{background:var(--gold);}
+
+  /* ---------- Medallion mark (signature element) ---------- */
+  .medallion{
+    --mc: var(--gold);
+    width:44px; height:44px;
+    flex-shrink:0;
+  }
+  .medallion circle{fill:none; stroke:var(--mc);}
+  .medallion .core{fill:var(--mc); stroke:none;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(251,243,228,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(22,33,63,0.08);
+    transition:background .3s ease;
+  }
+  nav{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700;
+    font-size:1.15rem;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .brand .medallion{width:32px; height:32px; --mc:var(--ink);}
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:0.94rem;
+    font-weight:500;
+    color:var(--text);
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold-dark);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after{width:100%;}
+  .nav-cta{
+    background:var(--ink);
+    color:var(--ivory) !important;
+    padding:10px 20px;
+    border-radius:999px;
+    font-weight:600 !important;
+  }
+  .nav-cta::after{display:none;}
+  .nav-cta:hover{background:var(--ember);}
+
+  .burger{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    width:38px; height:38px;
+    padding:0;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+  }
+  .burger span{
+    width:22px; height:2px; background:var(--ink); display:block; transition:transform .25s ease, opacity .25s ease;
+  }
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ---------- Sections shared ---------- */
+  section{
+    padding:120px 0 100px;
+    position:relative;
+  }
+  section.on-ink{
+    background:var(--ink);
+    color:var(--text-on-ink);
+  }
+  .dotted-band{
+    position:absolute; inset:0;
+    background-image:var(--dot-gold);
+    background-size:26px 26px;
+    opacity:0.12;
+    pointer-events:none;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:110px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:0.8rem;
+    color:var(--text-on-ink-soft);
+    border:1px solid rgba(243,233,214,0.25);
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:26px;
+  }
+  .hero-badge .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--palm);
+    box-shadow:0 0 0 3px rgba(63,107,79,0.25);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.4rem);
+    font-weight:700;
+    color:var(--ivory);
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero .role{
+    font-family:'Space Mono', monospace;
+    font-size:clamp(1rem, 1.6vw, 1.2rem);
+    color:var(--gold);
+    margin-top:18px;
+  }
+  .hero p.lede{
+    margin-top:22px;
+    max-width:46ch;
+    font-size:1.08rem;
+    color:var(--text-on-ink-soft);
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    margin-top:38px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.96rem;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{background:var(--ivory);}
+  .btn-ghost{border-color:rgba(243,233,214,0.35); color:var(--text-on-ink);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+  .btn-dark{background:var(--ink); color:var(--ivory);}
+  .btn-dark:hover{background:var(--ember);}
+  .btn-outline{border-color:var(--ink); color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--ivory);}
+
+  .console{
+    position:relative;
+    background:var(--ink-2);
+    border:1px solid rgba(243,233,214,0.14);
+    border-radius:14px;
+    padding:22px 22px 26px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .console-dots{display:flex; gap:6px; margin-bottom:16px;}
+  .console-dots span{width:9px;height:9px;border-radius:50%;}
+  .console-dots span:nth-child(1){background:#E8746B;}
+  .console-dots span:nth-child(2){background:#E8C33D;}
+  .console-dots span:nth-child(3){background:#5FBE7A;}
+  .console pre{
+    margin:0;
+    font-family:'Space Mono', monospace;
+    font-size:0.86rem;
+    line-height:1.85;
+    color:var(--text-on-ink-soft);
+    white-space:pre-wrap;
+  }
+  .console .k{color:#9AB8FF;}
+  .console .s{color:var(--gold);}
+  .console .c{color:#6E7EA6;}
+  .console .fn{color:#7FD0A0;}
+
+  .hero-medallion-wrap{
+    position:absolute;
+    right:-120px; top:50%;
+    transform:translateY(-50%);
+    width:520px; height:520px;
+    opacity:0.5;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:34px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    color:var(--text-on-ink-soft);
+    letter-spacing:0.1em;
+    z-index:2;
+  }
+  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--gold), transparent); animation:scrollpulse 1.8s ease-in-out infinite;}
+  @keyframes scrollpulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:64px;
+    align-items:start;
+  }
+  .avatar-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    border-radius:24px;
+    background:linear-gradient(160deg, var(--ink) 0%, var(--ink-soft) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .avatar-frame::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:var(--dot-gold);
+    background-size:22px 22px;
+    opacity:0.25;
+  }
+  .avatar-frame .medallion{
+    width:58%; height:58%; --mc:var(--gold);
+    position:relative; z-index:1;
+  }
+  .facts{
+    margin-top:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .fact{
+    background:var(--card);
+    border:1px solid rgba(22,33,63,0.08);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  .fact .num{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--ember);
+  }
+  .fact .label{
+    font-family:'Space Mono', monospace;
+    font-size:0.74rem;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .about-copy h2{font-size:clamp(1.9rem, 3.2vw, 2.6rem);}
+  .about-copy p{
+    margin-top:20px;
+    font-size:1.06rem;
+    color:var(--text-soft);
+    max-width:60ch;
+  }
+  .about-copy p + p{margin-top:16px;}
+
+  /* ---------- Skills ---------- */
+  .skills-groups{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+    margin-top:50px;
+  }
+  .skill-card{
+    background:var(--card);
+    border:1px solid rgba(22,33,63,0.08);
+    border-radius:var(--radius);
+    padding:26px 24px;
+  }
+  .skill-card h3{
+    font-size:1.05rem;
+    font-family:'Space Mono', monospace;
+    color:var(--palm-dark);
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-card h3::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--gold);
+    border-radius:2px;
+    display:inline-block;
+  }
+  .tag-list{
+    display:flex; flex-wrap:wrap; gap:9px;
+    margin-top:16px;
+  }
+  .tag{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    padding:6px 12px;
+    border-radius:8px;
+    background:var(--ivory-2);
+    color:var(--text);
+    border:1px solid rgba(22,33,63,0.06);
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:26px;
+    margin-top:50px;
+  }
+  .project-card{
+    background:var(--card);
+    border:1px solid rgba(22,33,63,0.08);
+    border-radius:var(--radius);
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 24px 40px -20px rgba(22,33,63,0.25);
+    border-color:var(--gold);
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:14px;
+  }
+  .project-card h3{font-size:1.3rem;}
+  .project-index{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    color:var(--text-soft);
+    background:var(--ivory-2);
+    padding:5px 10px;
+    border-radius:8px;
+    flex-shrink:0;
+  }
+  .project-card p{color:var(--text-soft); font-size:0.98rem;}
+  .project-links{
+    display:flex; gap:18px; margin-top:auto; padding-top:6px;
+  }
+  .project-links a{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    text-decoration:none;
+    color:var(--ember);
+    border-bottom:1px solid transparent;
+  }
+  .project-links a:hover{border-color:var(--ember);}
+
+  /* ---------- Experience ---------- */
+  .timeline{
+    margin-top:56px;
+    position:relative;
+    padding-left:38px;
+    border-left:2px solid rgba(22,33,63,0.12);
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:48px;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-45px; top:4px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--gold);
+    border:3px solid var(--ivory);
+    box-shadow:0 0 0 2px var(--gold);
+  }
+  .timeline-item .period{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    color:var(--ember);
+    letter-spacing:0.04em;
+  }
+  .timeline-item h3{
+    margin-top:8px;
+    font-size:1.35rem;
+  }
+  .timeline-item .org{
+    font-weight:600;
+    color:var(--palm-dark);
+    font-size:0.98rem;
+  }
+  .timeline-item p{
+    margin-top:12px;
+    color:var(--text-soft);
+    max-width:62ch;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+    margin-top:50px;
+  }
+  .testi-card{
+    background:var(--ink-2);
+    border:1px solid rgba(243,233,214,0.1);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .testi-mark{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-size:2.4rem;
+    color:var(--gold);
+    line-height:1;
+  }
+  .testi-card p.quote{
+    color:var(--text-on-ink-soft);
+    font-size:0.98rem;
+  }
+  .testi-person{
+    display:flex; align-items:center; gap:12px;
+    margin-top:auto;
+  }
+  .testi-avatar{
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--gold);
+    color:var(--ink);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .testi-person .name{font-weight:600; color:var(--ivory); font-size:0.92rem;}
+  .testi-person .role{font-family:'Space Mono', monospace; font-size:0.76rem; color:var(--text-on-ink-soft);}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .contact-info h2{
+    font-size:clamp(2rem, 3.6vw, 2.8rem);
+    color:var(--ivory);
+  }
+  .contact-info p{
+    margin-top:18px;
+    color:var(--text-on-ink-soft);
+    max-width:44ch;
+  }
+  .contact-list{margin-top:32px; display:flex; flex-direction:column; gap:16px;}
+  .contact-list a{
+    display:flex; align-items:center; gap:12px;
+    text-decoration:none;
+    color:var(--text-on-ink);
+    font-size:0.98rem;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(243,233,214,0.12);
+  }
+  .contact-list a svg{width:18px; height:18px; flex-shrink:0; stroke:var(--gold);}
+  .contact-list a:hover{color:var(--gold);}
+
+  .resume-box{
+    margin-top:34px;
+    padding:20px;
+    border:1px dashed rgba(243,233,214,0.3);
+    border-radius:14px;
+  }
+  .resume-box p{margin:0 0 14px; font-size:0.9rem; color:var(--text-on-ink-soft);}
+
+  form.contact-form{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:34px;
+  }
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-soft);
+    margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    padding:13px 14px;
+    border-radius:10px;
+    border:1px solid rgba(22,33,63,0.15);
+    background:var(--ivory);
+    font-family:'Inter', sans-serif;
+    font-size:0.96rem;
+    color:var(--text);
+    resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+  }
+  form.contact-form .btn{width:100%; justify-content:center; margin-top:6px;}
+  .form-note{font-size:0.78rem; color:var(--text-soft); margin-top:12px; text-align:center;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--text-on-ink-soft);
+    padding:40px 0;
+    border-top:1px solid rgba(243,233,214,0.1);
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .foot-brand{display:flex; align-items:center; gap:10px; font-family:'Space Mono', monospace; font-size:0.85rem;}
+  .foot-brand .medallion{width:26px; height:26px; --mc:var(--gold);}
+  .foot-links{display:flex; gap:20px;}
+  .foot-links a{text-decoration:none; font-size:0.85rem; color:var(--text-on-ink-soft);}
+  .foot-links a:hover{color:var(--gold);}
+  .back-top{
+    background:none; border:1px solid rgba(243,233,214,0.25);
+    color:var(--text-on-ink); width:38px; height:38px; border-radius:50%;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .back-top:hover{border-color:var(--gold); color:var(--gold);}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-medallion-wrap{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-groups{grid-template-columns:1fr 1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr; gap:40px;}
+  }
+
+  @media (max-width: 720px){
+    .wrap{padding:0 22px;}
+    nav{padding:14px 22px;}
+    .nav-links{
+      position:fixed;
+      top:64px; left:0; right:0; bottom:0;
+      background:var(--ivory);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:34px 28px;
+      gap:26px;
+      transform:translateX(100%);
+      transition:transform .3s ease;
+      overflow-y:auto;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:1.1rem;}
+    .burger{display:flex;}
+    section{padding:90px 0 70px;}
+    .skills-groups{grid-template-columns:1fr;}
+    .facts{grid-template-columns:1fr 1fr;}
+    .hero-actions{flex-direction:column; align-items:stretch;}
+    form.contact-form{padding:24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable medallion mark (adire-inspired concentric monogram) -->
+<svg style="display:none">
+  <symbol id="medallion-svg" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="36" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <circle cx="50" cy="50" r="25" stroke-width="1.5"/>
+    <circle class="core" cx="50" cy="50" r="3.4"/>
+    <circle class="core" cx="50" cy="15.5" r="2.2"/>
+    <circle class="core" cx="50" cy="84.5" r="2.2"/>
+    <circle class="core" cx="15.5" cy="50" r="2.2"/>
+    <circle class="core" cx="84.5" cy="50" r="2.2"/>
+  </symbol>
+</svg>
+
+<header>
+  <nav>
+    <a href="#top" class="brand"><svg class="medallion"><use href="#medallion-svg"/></svg> Victor Oyedepo</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero on-ink">
+    <div class="hero-medallion-wrap">
+      <svg class="medallion" viewBox="0 0 100 100" style="width:100%; height:100%;"><use href="#medallion-svg"/></svg>
+    </div>
+    <div class="wrap">
+      <div class="hero-copy reveal in">
+        <span class="hero-badge"><span class="dot"></span> Available for new projects</span>
+        <h1>Victor Oyedepo builds <span class="accent">interfaces</span> that feel like home.</h1>
+        <p class="role mono">// frontend web developer — Lagos, Nigeria</p>
+        <p class="lede">I turn designs into fast, accessible, pixel-considered products — from fintech dashboards to storytelling sites — using React, TypeScript and a lot of attention to detail.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#contact" class="btn btn-ghost">Download résumé</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal in">
+        <div class="console">
+          <div class="console-dots"><span></span><span></span><span></span></div>
+          <pre><span class="c">// hello_world.js</span>
+<span class="k">const</span> developer = {
+  name: <span class="s">"Victor Oyedepo"</span>,
+  base: <span class="s">"Lagos, NG"</span>,
+  stack: [<span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Next.js"</span>],
+  focus: <span class="s">"fast, accessible UI"</span>,
+};
+
+<span class="fn">console.log</span>(<span class="s">`Building from ${developer.base} 🇳🇬`</span>);</pre>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="avatar-frame">
+            <img src="collections/IMG_E6023.JPG" alt="Victor Oyedepo">
+          </div>
+          <div class="facts">
+            <div class="fact"><div class="num">5+</div><div class="label">Years building</div></div>
+            <div class="fact"><div class="num">30+</div><div class="label">Products shipped</div></div>
+            <div class="fact"><div class="num">12</div><div class="label">Teams worked with</div></div>
+            <div class="fact"><div class="num">100%</div><div class="label">Lagos-based</div></div>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">About</span>
+          <h2>Frontend developer, detail-obsessed, Lagos-raised.</h2>
+          <p>I'm Victor — a frontend web developer who cares as much about a button's focus state as its click-through rate. I studied Computer Science before spending the last several years turning Figma files into interfaces real people use every day, from banking apps to community platforms.</p>
+          <p>Most of my work lives at the intersection of performance and craft: shipping products that load fast on a mid-range Android in Lagos traffic, hold up under real content, and still feel considered down to the last pixel. When I'm not at the keyboard, I'm usually mentoring junior developers or exploring Lagos's growing tech meetup scene.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="background:var(--ivory-2);">
+    <div class="wrap">
+      <span class="eyebrow">Skills</span>
+      <h2 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem);">The stack I build with</h2>
+      <div class="skills-groups">
+        <div class="skill-card reveal">
+          <h3>Core</h3>
+          <div class="tag-list">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Accessibility</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Frameworks</h3>
+          <div class="tag-list">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Vue</span>
+            <span class="tag">Framer Motion</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Tooling</h3>
+          <div class="tag-list">
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">Figma</span>
+            <span class="tag">REST & GraphQL</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Jest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <span class="eyebrow">Projects</span>
+      <h2 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem);">Selected work</h2>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <h3>Naija Market</h3>
+            <span class="project-index mono">01</span>
+          </div>
+          <p>An e-commerce platform connecting local artisans across Nigeria with buyers worldwide — built for slow connections and fast checkout.</p>
+          <div class="tag-list">
+            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Stripe</span>
+          </div>
+          <div class="project-links">
+            <a href="#">Live site →</a><a href="#">Source code →</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <h3>PulseBank</h3>
+            <span class="project-index mono">02</span>
+          </div>
+          <p>A fintech dashboard for tracking spend and savings goals, with real-time charts and a design system built from scratch.</p>
+          <div class="tag-list">
+            <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Chart.js</span>
+          </div>
+          <div class="project-links">
+            <a href="#">Live site →</a><a href="#">Source code →</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <h3>Adire Stories</h3>
+            <span class="project-index mono">03</span>
+          </div>
+          <p>An interactive storytelling site celebrating the history of Yoruba adire textile art, with scroll-driven animation.</p>
+          <div class="tag-list">
+            <span class="tag">JavaScript</span><span class="tag">GSAP</span><span class="tag">SVG</span>
+          </div>
+          <div class="project-links">
+            <a href="#">Live site →</a><a href="#">Source code →</a>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <h3>Commute Lagos</h3>
+            <span class="project-index mono">04</span>
+          </div>
+          <p>A real-time public transport tracker PWA helping commuters navigate Lagos's danfo and BRT routes offline-first.</p>
+          <div class="tag-list">
+            <span class="tag">React</span><span class="tag">Mapbox</span><span class="tag">PWA</span>
+          </div>
+          <div class="project-links">
+            <a href="#">Live site →</a><a href="#">Source code →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:var(--ivory-2);">
+    <div class="wrap">
+      <span class="eyebrow">Experience</span>
+      <h2 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem);">Where I've worked</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="period mono">2023 — Present</div>
+          <h3>Senior Frontend Developer</h3>
+          <div class="org">PayNest, Lagos</div>
+          <p>Leading frontend architecture for a consumer fintech product used by over 200,000 people, mentoring a team of four developers, and driving a 40% improvement in page load times.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="period mono">2021 — 2023</div>
+          <h3>Frontend Developer</h3>
+          <div class="org">CodeHive Africa, Lagos</div>
+          <p>Built and maintained client dashboards and marketing sites for startups across West Africa, working closely with designers to establish reusable component libraries.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="period mono">2019 — 2021</div>
+          <h3>Junior Web Developer</h3>
+          <div class="org">ByteWorks Studio, Lagos</div>
+          <p>Started my career shipping landing pages and WordPress sites, then moved into React as the studio's product work grew.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="on-ink" style="position:relative;">
+    <div class="dotted-band"></div>
+    <div class="wrap" style="position:relative;">
+      <span class="eyebrow">Testimonials</span>
+      <h2 style="font-size:clamp(1.9rem, 3.2vw, 2.6rem); color:var(--ivory);">What people say</h2>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-mark">"</div>
+          <p class="quote">Victor turns vague product briefs into interfaces that just work. He asks the right questions before he ever opens his editor.</p>
+          <div class="testi-person">
+            <div class="testi-avatar">AF</div>
+            <div><div class="name">Amaka Falade</div><div class="role">Product Manager, PayNest</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-mark">"</div>
+          <p class="quote">He's the developer who catches the accessibility issue nobody else thought to test for. Our support tickets dropped after he joined.</p>
+          <div class="testi-person">
+            <div class="testi-avatar">TO</div>
+            <div><div class="name">Tunde Okonkwo</div><div class="role">Design Lead, CodeHive Africa</div></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-mark">"</div>
+          <p class="quote">Fast, communicative, and genuinely invested in the outcome — not just the ticket. I'd hire him again in a heartbeat.</p>
+          <div class="testi-person">
+            <div class="testi-avatar">CE</div>
+            <div><div class="name">Chidinma Eze</div><div class="role">Founder, Naija Market</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="on-ink">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's build something worth using.</h2>
+          <p>Have a project in mind, or just want to talk frontend? My inbox is open — I usually reply within a day.</p>
+          <div class="contact-list">
+            <a href="mailto:victoroyedepo1111@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+              victoroyedepo1111@gmail.com
+            </a>
+            <a href="tel:+2348061971536">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/></svg>
+              +234 816 197 1536
+            </a>
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.9 3.9 0 0 0-1.1-3.1c3.1-.3 6.1-1.5 6.1-6.9a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-4 1.5a13.7 13.7 0 0 0-7.2 0C5.5 1.7 4.3 2.1 4.3 2.1a5 5 0 0 0-.1 3.7A5.4 5.4 0 0 0 2.7 9.6c0 5.4 3 6.6 6.1 6.9A3.9 3.9 0 0 0 7.7 19.5V23"/></svg>
+              github.com/victoroyedepo1111-sketch
+            </a>
+            <a href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M22 21v-6.5a3.5 3.5 0 0 0-7 0V21m0-9v9"/></svg>
+              linkedin.com/in/victoroyedepo
+            </a>
+          </div>
+          <div class="resume-box">
+            <p>Prefer a PDF? Grab the full résumé and work history.</p>
+            <a href="collections/Victor_Oyedepo_ATS_Resume.pdf" class="btn btn-dark">Download résumé (PDF)</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me a bit about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note">Submitting opens your email client with this message pre-filled.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><svg class="medallion"><use href="#medallion-svg"/></svg> © <span id="year"></span> Victor Oyedepo. Built in Lagos.</div>
+    <div class="foot-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav toggle
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Active nav link highlighting
+  const sections = document.querySelectorAll('main section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const id = entry.target.getAttribute('id');
+        navAnchors.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Back to top
+  document.getElementById('backTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Contact form -> mailto
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = this.name.value;
+    const email = this.email.value;
+    const message = this.message.value;
+    const subject = encodeURIComponent('Portfolio inquiry from ' + name);
+    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = `mailto:hello@victoroyedepo.dev?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
